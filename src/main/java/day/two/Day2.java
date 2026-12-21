@@ -6,18 +6,20 @@ import java.util.stream.Collectors;
 public class Day2 {
 
     public int solve(String input) {
-        String program = input;
-        String waypoints = "roygbvroygbv";
-        String currentWaypoint = "r";
-        int currentInstructionPointer = 0;
+        String waypoints = "roygbv";
+        int currentWaypointIndex = 0;
         int distance = 0;
-        while (currentInstructionPointer < program.length()) {
-            String nextWaypoint = program.substring(currentInstructionPointer, currentInstructionPointer+1);
-            int indexOfCurrentWayPoint = waypoints.indexOf(currentWaypoint);
-            distance += waypoints.indexOf(nextWaypoint, indexOfCurrentWayPoint + 1) - indexOfCurrentWayPoint;
-            currentWaypoint = nextWaypoint;
-            currentInstructionPointer++;
+
+        for (char nextWaypoint : input.toCharArray()) {
+            int nextWaypointIndex = waypoints.indexOf(nextWaypoint);
+            int stepsForward = nextWaypointIndex - currentWaypointIndex;
+            if (stepsForward <= 0) {
+                stepsForward += waypoints.length();
+            }
+            distance += stepsForward;
+            currentWaypointIndex = nextWaypointIndex;
         }
+
         return distance;
     }
 
