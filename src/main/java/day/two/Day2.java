@@ -1,21 +1,32 @@
 package day.two;
 
+import java.util.Comparator;
+import java.util.stream.Collectors;
+
 public class Day2 {
-    public Day2() {
-    }
 
     public int solve(String input) {
-        StringBuilder program = new StringBuilder(input);
+        String program = input;
         String waypoints = "roygbvroygbv";
         String currentWaypoint = "r";
+        int currentInstructionPointer = 0;
         int distance = 0;
-        while (!program.isEmpty()) {
-            String nextWaypoimt = program.substring(0, 1);
-            program.delete(0, 1);
+        while (currentInstructionPointer < program.length()) {
+            String nextWaypoint = program.substring(currentInstructionPointer, currentInstructionPointer+1);
             int indexOfCurrentWayPoint = waypoints.indexOf(currentWaypoint);
-            distance += waypoints.indexOf(nextWaypoimt, indexOfCurrentWayPoint + 1) - indexOfCurrentWayPoint;
-            currentWaypoint = nextWaypoimt;
+            distance += waypoints.indexOf(nextWaypoint, indexOfCurrentWayPoint + 1) - indexOfCurrentWayPoint;
+            currentWaypoint = nextWaypoint;
+            currentInstructionPointer++;
         }
         return distance;
+    }
+
+    public String rearrange(String input) {
+        String waypointSequence = "rvbgyo";
+
+        return input.chars()
+                .mapToObj(c -> String.valueOf((char) c))
+                .sorted(Comparator.comparingInt(waypointSequence::indexOf))
+                .collect(Collectors.joining());
     }
 }
