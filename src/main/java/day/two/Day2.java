@@ -5,16 +5,18 @@ import java.util.stream.Collectors;
 
 public class Day2 {
 
+    private static final String WAYPOINT_ORDER = "roygbv";
+    private static final String REARRANGEMENT_ORDER = "rvbgyo";
+
     public int solve(String input) {
-        String waypoints = "roygbv";
         int currentWaypointIndex = 0;
         int distance = 0;
 
         for (char nextWaypoint : input.toCharArray()) {
-            int nextWaypointIndex = waypoints.indexOf(nextWaypoint);
+            int nextWaypointIndex = WAYPOINT_ORDER.indexOf(nextWaypoint);
             int stepsForward = nextWaypointIndex - currentWaypointIndex;
             if (stepsForward <= 0) {
-                stepsForward += waypoints.length();
+                stepsForward += WAYPOINT_ORDER.length();
             }
             distance += stepsForward;
             currentWaypointIndex = nextWaypointIndex;
@@ -24,11 +26,9 @@ public class Day2 {
     }
 
     public String rearrange(String input) {
-        String waypointSequence = "rvbgyo";
-
         return input.chars()
                 .mapToObj(c -> String.valueOf((char) c))
-                .sorted(Comparator.comparingInt(waypointSequence::indexOf))
+                .sorted(Comparator.comparingInt(REARRANGEMENT_ORDER::indexOf))
                 .collect(Collectors.joining());
     }
 }
